@@ -22,12 +22,13 @@
 class Solution {
     public int[] separateDigits(int[] nums) {
         StringBuilder sb = new StringBuilder();
-        for(int i=0; i<nums.length; i++) {
+        int i=0;
+        for(i=0; i<nums.length; i++) {
             sb.append(nums[i]);
         }
-        int store[] = new int[sb.length()];
-        int idx = 0;
-        for(int i=0; i<store.length; i++) {
+        int n = sb.length();
+        int store[] = new int[n];
+        for(i=0; i<n; i++) {
             store[i] = sb.charAt(i) - '0';
         }
         return store;
