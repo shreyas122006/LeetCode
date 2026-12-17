@@ -15,7 +15,8 @@
 class Solution {
     public String trimTrailingVowels(String s) {
         for(int i=s.length()-1; i>=0; i--) {
-            if(s.charAt(i) == 'a' || s.charAt(i) == 'e' || s.charAt(i) == 'i' || s.charAt(i) == 'o' || s.charAt(i) == 'u') {
+            char curr = s.charAt(i);
+            if(curr == 'a' || curr == 'e' || curr == 'i' || curr == 'o' || curr == 'u') {
                 continue;
             } else {
                 return s.substring(0,i+1);
