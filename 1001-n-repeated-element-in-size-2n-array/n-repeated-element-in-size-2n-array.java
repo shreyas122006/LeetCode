@@ -27,14 +27,27 @@
 //     }
 // }
 
+// class Solution {
+//     public int repeatedNTimes(int[] nums) {
+//         HashSet<Integer> store = new HashSet<>();
+//         for(int num : nums) {
+//             if(store.contains(num)) {
+//                 return num;
+//             }
+//             store.add(num);
+//         }
+//         return -1;
+//     }
+// }
+
 class Solution {
     public int repeatedNTimes(int[] nums) {
-        HashSet<Integer> store = new HashSet<>();
+        int freq[] = new int[10001];
         for(int num : nums) {
-            if(store.contains(num)) {
+            if(freq[num] > 0) {
                 return num;
             }
-            store.add(num);
+            freq[num]++;
         }
         return -1;
     }
