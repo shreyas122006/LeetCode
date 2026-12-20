@@ -14,14 +14,27 @@
 //     }
 // }
 
+// class Solution {
+//     public int repeatedNTimes(int[] nums) {
+//         int n = nums.length/2;
+//         Arrays.sort(nums);
+//         for(int i=1; i<nums.length; i++) {
+//             if((nums[i] ^ nums[i-1]) == 0) {
+//                 return nums[i];
+//             }
+//         }
+//         return -1;
+//     }
+// }
+
 class Solution {
     public int repeatedNTimes(int[] nums) {
-        int n = nums.length/2;
-        Arrays.sort(nums);
-        for(int i=1; i<nums.length; i++) {
-            if((nums[i] ^ nums[i-1]) == 0) {
-                return nums[i];
+        HashSet<Integer> store = new HashSet<>();
+        for(int num : nums) {
+            if(store.contains(num)) {
+                return num;
             }
+            store.add(num);
         }
         return -1;
     }
