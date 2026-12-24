@@ -1,14 +1,12 @@
 class Solution {
     public String makeFancyString(String s) {
-        if(s.length() < 3) {
-            return s;
-        }
-        StringBuilder sb = new StringBuilder(s);
-        for(int i=2; i<sb.length(); i++) {
-            if(sb.charAt(i) == sb.charAt(i-1) && sb.charAt(i-1) == sb.charAt(i-2)) {
-                sb.deleteCharAt(i);
-                i--;
+        StringBuilder sb = new StringBuilder();
+        for(int i = 0; i < s.length(); i++) {
+            int n = sb.length();
+            if(n >= 2 && sb.charAt(n-1) == s.charAt(i) && sb.charAt(n-2) == s.charAt(i)) {
+                continue;
             }
+            sb.append(s.charAt(i));
         }
         return sb.toString();
     }
