@@ -7,9 +7,9 @@ class Solution {
         for(String key : map.keySet()) {
             if(map.get(key) == 1) {
                 k--;
-                if(k==0) {
-                    return key;
-                }
+            }
+            if(k==0) {
+                return key;
             }
         }
         return "";
