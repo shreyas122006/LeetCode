@@ -4,9 +4,12 @@ class Solution {
         for(int i=0; i<nums.length; i++) {
             int curr = nums[i];
             int n = String.valueOf(curr).length();
-            int max = Integer.MIN_VALUE;
+            int max = 0;
             while(curr > 0) {
-                max = Math.max(max, curr % 10);
+                if(max < curr % 10) {
+                    max = curr % 10;
+                }
+                // max = Math.max(max, curr % 10);
                 curr /= 10;
             }
             for(int x=0; x<n; x++) {
